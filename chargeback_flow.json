@@ -1,0 +1,928 @@
+{
+  "name": "Chargeback flow",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Chargeback",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Merchant Name",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Zalando"
+                  },
+                  {
+                    "option": "Amazon"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Order ID",
+              "placeholder": "2342t4",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Order amount",
+              "fieldType": "number",
+              "placeholder": "320",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Currency",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "EUR"
+                  },
+                  {
+                    "option": "USD"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Order Date",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Payment Type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Credit card"
+                  },
+                  {
+                    "option": "Paypal"
+                  },
+                  {
+                    "option": "SEPA Direct Debit - “R-transactions” (R01, R03, R08, etc.)"
+                  },
+                  {
+                    "option": "iDEAL"
+                  },
+                  {
+                    "option": "Apple Pay (uses Visa/Mastercard/Amex chargebacks underneath)"
+                  },
+                  {
+                    "option": "Google Pay (uses Visa/Mastercard/Amex chargebacks underneath)"
+                  },
+                  {
+                    "option": "Amazon Pay (uses Visa/Mastercard/Amex chargebacks underneath)"
+                  },
+                  {
+                    "option": "Klarna"
+                  },
+                  {
+                    "option": "Stripe"
+                  },
+                  {
+                    "option": "SOFORT - no chargeback process"
+                  },
+                  {
+                    "option": "Giropay"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Payment Issuer",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Visa"
+                  },
+                  {
+                    "option": "MasterCard"
+                  },
+                  {
+                    "option": "Amex"
+                  },
+                  {
+                    "option": "UnionPay"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "4 last digits of the card",
+              "fieldType": "number",
+              "placeholder": "2345"
+            },
+            {
+              "fieldLabel": "Country Code",
+              "placeholder": "DE",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "3ds?"
+            },
+            {
+              "fieldLabel": "Chargeback Type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Not delivered"
+                  },
+                  {
+                    "option": "Item not as described"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Official chargeback code (from payment provider)",
+              "placeholder": "4855",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Description",
+              "placeholder": "NOt delivered"
+            },
+            {
+              "fieldLabel": "Date of chargeback",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Deadline to answer",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Status",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Opened"
+                  },
+                  {
+                    "option": "Closed"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Card holder name",
+              "placeholder": "Will Smith",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Invoice address",
+              "placeholder": "Street, 3290 City",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Name of the product",
+              "placeholder": "PC"
+            },
+            {
+              "fieldLabel": "Quantity of the prduct items",
+              "fieldType": "number",
+              "placeholder": "1"
+            },
+            {
+              "fieldLabel": "Tracking number",
+              "placeholder": "398h39rh8389rh893"
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -752,
+        0
+      ],
+      "id": "6df1f8d9-171e-4dbb-9a08-67b90538f2fa",
+      "name": "On form submission",
+      "webhookId": "b45c1d8d-5913-45ef-8b76-5f491cfadf27"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -304,
+        208
+      ],
+      "id": "e6b5f3d7-bbe9-4697-bfc1-f87a523464c5",
+      "name": "No Operation, do nothing (mock for refund)"
+    },
+    {
+      "parameters": {
+        "content": "## Collect evidence \n",
+        "height": 944,
+        "width": 1904
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        272,
+        -416
+      ],
+      "typeVersion": 1,
+      "id": "189e36ff-4443-4973-bfe0-858a12c9b708",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Chargeback type: {{ $('On form submission').item.json[\"Chargeback Type\"] }};\nOfficial chargeback code from payment provider:{{ $('On form submission').item.json[\"Official chargeback code (from payment provider)\"] }};\nBuyer description: {{ $('On form submission').item.json.Description }};\nStatus from delivery provider: {{ $json.data.tag }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are a financial expert estimating whether a chargeback appeal to the bank will be successful or not. Taking into consideration the type of chargeback, all the collected proof, the history and statistics of which chargebacks are typically easier or harder to win, you need to estimate the probability of merchant winning current chageback. The output should contain only the numerical value of how many percent does a mercahnt have to win this chargeback."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        1392,
+        -304
+      ],
+      "id": "648afea1-074a-45af-8957-1f529c8c3dd2",
+      "name": "AI Calculate possibility of winning"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8cb2f3a6-5e73-4918-8dcf-c7d55fb98ca7",
+              "leftValue": "={{ $json[\"Order amount\"] }}",
+              "rightValue": 20,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "36dcf991-1d85-4742-bc7a-7a9315aa7d16",
+              "leftValue": "={{ new Array(\"4855\", \"13.1\", \"C08\", \"RG\", \"543\", \"60\", \"B44\"); }}",
+              "rightValue": "={{ $json[\"Official chargeback code (from payment provider)\"] }}",
+              "operator": {
+                "type": "array",
+                "operation": "contains",
+                "rightType": "any"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -464,
+        0
+      ],
+      "id": "8a1f6458-aabe-4bf3-bb51-12bb357ffc9a",
+      "name": "Is worth appealing?"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "df972857-8fa7-451f-911f-37496d1ecd16",
+              "leftValue": "={{ $json.output.probability }}",
+              "rightValue": 70,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1792,
+        -304
+      ],
+      "id": "312a6256-8610-4434-9b30-3dc2146f26e4",
+      "name": "Is worth appealing (based on probability)?"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2048,
+        -608
+      ],
+      "id": "6c003ddd-3d99-4671-95c1-8131a1c6a724",
+      "name": "No Operation, do nothing (mock for refund)1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        2816,
+        -320
+      ],
+      "id": "8a0e7b31-ce20-45d5-bd78-24cbcea8eb12",
+      "name": "Send email",
+      "webhookId": "4ae30f33-3e6d-4a0e-80aa-db75c6fed052"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ new Array(\"4855\", \"13.1\", \"C08\", \"RG\", \"543\", \"60\", \"B44\"); }}",
+                    "rightValue": "={{ $json[\"Official chargeback code (from payment provider)\"] }}",
+                    "operator": {
+                      "type": "array",
+                      "operation": "contains",
+                      "rightType": "any"
+                    },
+                    "id": "b30e3d4c-38a5-42cc-8e91-b5b0a7a7ae00"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Not Delivered"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "b8cd59c7-d41b-4722-8910-fc8d9b0faefb",
+                    "leftValue": "={{ new Array(\"13.3\", \"4853\", \"C31\", \"RM\", \"541\", \"61\"); }}",
+                    "rightValue": "={{ $json[\"Official chargeback code (from payment provider)\"] }}",
+                    "operator": {
+                      "type": "array",
+                      "operation": "contains",
+                      "rightType": "any"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Not as Described/Defective"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -208,
+        -16
+      ],
+      "id": "e21c5e4c-05d8-49a1-a838-11530d97a9bc",
+      "name": "Switch"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.typeformTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -752,
+        160
+      ],
+      "id": "1def311d-5c23-4cec-b905-347b24d68ed1",
+      "name": "Typeform Trigger",
+      "webhookId": "1bbdfd79-c83f-4acc-9cad-130d05cb6b30"
+    },
+    {
+      "parameters": {
+        "content": "## Not delivered",
+        "height": 368,
+        "width": 1808,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        336,
+        -368
+      ],
+      "id": "42748713-3e6c-4f75-a1d2-7c4b24b1e09a",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Not as described",
+        "height": 368,
+        "width": 1808,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        336,
+        64
+      ],
+      "id": "142104e2-f47e-4f5c-8898-6558ab5b14cd",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1360,
+        -624
+      ],
+      "id": "3c63291d-853d-4c27-9d52-c885af6edb95",
+      "name": "Mock for refund"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.aftership.com/tracking/2025-07/trackings/{{ $json.data.id }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "as-api-key",
+              "value": "asat_93a66af92fb24d2482057dfa47061dee"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        784,
+        -304
+      ],
+      "id": "5c54bb63-12b7-4bf3-8707-b7fb21d60f20",
+      "name": "GET Tracking info"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.aftership.com/tracking/2025-07/trackings",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "as-api-key",
+              "value": "asat_93a66af92fb24d2482057dfa47061dee"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"tracking_number\": \"{{ $json[\"Tracking number\"] }}\",\n  \"title\": \"Chargeback Proof\",\n  \"destination_postal_code\": \"10553\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        400,
+        -304
+      ],
+      "id": "5829f9b6-883d-419a-b505-708b2f731cbf",
+      "name": "Create tracking"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        608,
+        -304
+      ],
+      "id": "11cbdbd6-5bbc-4213-9b74-bb32b2bc8c93",
+      "name": "Wait a bit while tracking provider is fetching data",
+      "webhookId": "02c69e6c-58fd-4337-8fee-b5cd1f064028"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.data.tag }}",
+                    "rightValue": "Delivered",
+                    "operator": {
+                      "type": "string",
+                      "operation": "notEquals"
+                    },
+                    "id": "19017807-5f3f-489b-9746-1737fe59c14f"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Not Delivered"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "c14860bd-022b-4a4e-91c0-0d3bddb0b8e0",
+                    "leftValue": "={{ $json.data.tag }}",
+                    "rightValue": "Delivered",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Delivered"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        944,
+        -304
+      ],
+      "id": "9e2d429d-be8f-4a93-88a4-fc23bcc14684",
+      "name": "If provider confirmed delivery"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.data.courier_tracking_link }}",
+        "operation": "getScreenshot",
+        "dataPropertyName": "Delivery proof",
+        "fullPage": true,
+        "options": {
+          "browserWSEndpoint": "ws://browserless:3000",
+          "waitUntil": "networkidle0"
+        }
+      },
+      "type": "n8n-nodes-puppeteer.puppeteer",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        -208
+      ],
+      "id": "69ecb4ea-ad9b-445d-ac28-924b60831cd4",
+      "name": "Puppeteer"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1392,
+        -128
+      ],
+      "id": "725ea831-5ba6-4e57-b369-b4aaf1352473",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "SvSvVZwpv8ZvYRCM",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "pdf",
+        "pdfTemplateId": "=cf877b235863e388"
+      },
+      "type": "n8n-nodes-base.apiTemplateIo",
+      "typeVersion": 1,
+      "position": [
+        2368,
+        -560
+      ],
+      "id": "aa8637c2-d554-439c-8f67-c7a7034adef4",
+      "name": "Create a pdf",
+      "credentials": {
+        "apiTemplateIoApi": {
+          "id": "RiddTHSNAeODcbH9",
+          "name": "APITemplate.io account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentTemplateId": "52CC8D17-BC73-4B84-ADE6-CABE49C7C64A",
+        "payload": "={\n  \"current_date\": \"26.11.2025\",\n  \"transaction_details\": {\n    \"cardholder_name\": \"{{ $('On form submission').item.json[\"Card holder name\"] }}\",\n    \"order_date\": \"10.11.2025\",\n    \"currency\": \"{{ $('On form submission').item.json.Currency }}\",\n    \"amount\": \"{{ $('On form submission').item.json[\"Order amount\"] }}\",\n    \"billing_address\": \"{{ $('On form submission').item.json['Invoice address'] }}\",\n    \"shipping_address\": \"<PLACEHOLDER>\"\n  },\n  \"proof_of_delivery\": {\n    \"carrier_name\": \"DHL\",\n    \"tracking_number\": \"{{ $('GET Tracking info').item.json.data.tracking_number }}\",\n    \"delivery_status\": \"{{ $('GET Tracking info').item.json.data.tag }}\",\n    \"delivery_date\": \"{{ $('GET Tracking info').item.json.data.shipment_delivery_date }}\",\n    \"signed_by\": \"<PLACEHOLDER>\"\n  }\n}"
+      },
+      "type": "n8n-nodes-pdfmonkey.pdfMonkey",
+      "typeVersion": 1,
+      "position": [
+        2432,
+        -320
+      ],
+      "id": "337f27d4-757f-46fa-a775-3054331c247a",
+      "name": "PDFMonkey",
+      "credentials": {
+        "pdfMonkeyApi": {
+          "id": "xt2zETI70HPL77cZ",
+          "name": "PDFMonkey account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n\t\"probability\": 90\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1536,
+        -128
+      ],
+      "id": "34f65f58-d66f-4bf6-a6e0-f3a79e1f2cdb",
+      "name": "Structured Output Parser"
+    }
+  ],
+  "pinData": {
+    "On form submission": [
+      {
+        "json": {
+          "Order ID": "2342t4",
+          "Order amount": 320,
+          "Currency": "EUR",
+          "Order Date": "2025-11-17",
+          "Payment Type": "Credit card",
+          "Payment Issuer": "MasterCard",
+          "4 last digits of the card": 2345,
+          "Country Code": "DE",
+          "3ds?": "",
+          "Chargeback Type": "Not delivered",
+          "Official chargeback code (from payment provider)": "4855",
+          "Description": "NOt delivered",
+          "Date of chargeback": "2025-11-20",
+          "Deadline to answer": "2025-11-22",
+          "Status": "Opened",
+          "Card holder name": "Will Smith",
+          "Invoice address": "Street, 3290 City",
+          "Name of the product": "PC",
+          "Quantity of the prduct items": 1,
+          "Tracking number": "H1024562470684801067",
+          "submittedAt": "2025-11-21T15:25:25.065+01:00",
+          "formMode": "test"
+        }
+      }
+    ],
+    "AI Calculate possibility of winning": [
+      {
+        "json": {
+          "output": {
+            "probability": 90
+          }
+        }
+      }
+    ]
+  },
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Is worth appealing?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Calculate possibility of winning": {
+      "main": [
+        [
+          {
+            "node": "Is worth appealing (based on probability)?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is worth appealing?": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing (mock for refund)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is worth appealing (based on probability)?": {
+      "main": [
+        [
+          {
+            "node": "PDFMonkey",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing (mock for refund)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Create tracking",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "GET Tracking info": {
+      "main": [
+        [
+          {
+            "node": "If provider confirmed delivery",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create tracking": {
+      "main": [
+        [
+          {
+            "node": "Wait a bit while tracking provider is fetching data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait a bit while tracking provider is fetching data": {
+      "main": [
+        [
+          {
+            "node": "GET Tracking info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If provider confirmed delivery": {
+      "main": [
+        [
+          {
+            "node": "Mock for refund",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Puppeteer",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "AI Calculate possibility of winning",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Calculate possibility of winning",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a pdf": {
+      "main": [
+        []
+      ]
+    },
+    "PDFMonkey": {
+      "main": [
+        [
+          {
+            "node": "Send email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Calculate possibility of winning",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "480d35de-77d9-4e01-98a1-161cd1b61487",
+  "meta": {
+    "instanceId": "da1a68f8bbc92467ede36b85246603c92099e19d599eeb715ed89ed51e76062d"
+  },
+  "id": "HGQDvavAnUQhM9ME",
+  "tags": []
+}
